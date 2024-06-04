@@ -17,6 +17,7 @@
 local initialized_evade_db = false;
 on_update(function ()
     if initialized_evade_db then
+        -- only insert information 1 time
         return
     end
 
@@ -85,15 +86,30 @@ end)
 > Code Example
 
 ```lua
-local spell_range = 4.5
-local cast_delay = 0.0
-local teleport_spell_id = 288106
-local is_sorcerer = get_local_player():get_character_class_id() == 0 -- 0 is sorcerer
-evade.register_dash(is_sorcerer, "Sorcerer Teleport", teleport_spell_id , spell_range , cast_delay, true, true, true)
+local initialized_evade_dash_db = false;
+on_update(function ()
+    if initialized_evade_dash_db then
+        -- only insert information 1 time
+        return
+    end
 
-local spell_range = 6.5
-local cast_delay = 0.10
-local dash_spell_id = 358761
-local is_rogue= get_local_player():get_character_class_id() == 3 -- 3 is rogue
-evade.register_dash(is_rogue, "Rogue Dash", dash_spell_id, spell_range , cast_delay, true, true, true)
+    local local_player = get_local_player()
+    if not local_player then
+        return
+    end
+
+    local spell_range = 4.5
+    local cast_delay = 0.0
+    local teleport_spell_id = 288106
+    local is_sorcerer = local_player:get_character_class_id() == 0 -- 0 is sorcerer
+    evade.register_dash(is_sorcerer, "Sorcerer Teleport", teleport_spell_id , spell_range , cast_delay, true, true, true)
+
+    local spell_range = 6.5
+    local cast_delay = 0.10
+    local dash_spell_id = 358761
+    local is_rogue= local_player:get_character_class_id() == 3 -- 3 is rogue
+    evade.register_dash(is_rogue, "Rogue Dash", dash_spell_id, spell_range , cast_delay, true, true, true)
+
+    initialized_evade_dash_db = true
+end)
 ```
