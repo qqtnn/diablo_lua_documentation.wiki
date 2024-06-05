@@ -21,10 +21,10 @@ on_update(function ()
         return
     end
 
-    evade.register_circular_spell("Generic_Proxy", 1.50, color_green(255));
-    evade.register_circular_spell("airidah_Windvortex_waveDome", 2.50, color_yellow(255));
-    evade.register_circular_spell("monsterAffix_mortar_warning_cyl", 2.50, color_purple(255));
-    evade.register_circular_spell("Airidah_persistentWarning_lightning_moteRing", 1.50, color_white(255));
+    evade.register_circular_spell({"knight_caster_holystrike_proxy"}, "HolyStrike", 1.00, color_yellow(255), danger_level.medium);
+    evade.register_circular_spell({"fallen_lunatic_suicide_prep_ring"}, "Lunatic Suicide", 3.00, color_red(255), danger_level.high);
+    evade.register_circular_spell({"electricLance_beamActor_B"}, "Electric Lance", 3.50, color_red(255), danger_level.high);
+    evade.register_rectangular_spell({"knightBrute_groundSlam_projectileCore"}, "Brute Slam", 3.50, color_white(255), danger_level.high, true);
 
     initialized_evade_db = true
 end)
