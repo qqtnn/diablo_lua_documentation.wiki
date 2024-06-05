@@ -2,10 +2,12 @@
 
 ## Circular Spell Registration
 ### Register Circular Spell
-`evade.register_circular_spell(name, radius, color)`
-- `name`: String - The name of the spell particle, like "monsterAffix_FireOrbs."
+`evade.register_circular_spell(internal_names, menu_name, radius, default_color, danger_lvl)`
+- `internal_names`: Array of Strings - The internal names of the spell particles, like `["monsterAffix_FireOrbs", "anotherParticleName"]`.
+- `menu_name`: String - The user-friendly name of the spell that will appear in menus.
 - `radius`: Number - The radius of the circular spell area.
-- `color`: [`color`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Color) - The color used for visualization.
+- `default_color`: [`color`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The default color used for visualization. This uses `ImColor`, which can be set with RGBA values.
+- `danger_lvl`: Enum - The danger level of the spell, represented as an enum value.
 
 > [!NOTE]
 > Adds circular spell information to the evade database. Useful for identifying and responding to area-of-effect spells.
@@ -41,13 +43,15 @@ end)
 > [!NOTE]
 > Registers rectangular spell data, creating a spell zone from the particle position to the specified endpoint.
 
-### Register Rectangular Spell with Custom Points
-`evade.register_rectangular_spell_cp(name, width, from, to, color)`
-- `name`: String - The name of the spell particle.
+## Rectangular Spell Registration
+### Register Rectangular Spell
+`evade.register_rectangular_spell(internal_names, menu_name, width, default_color, danger_lvl, is_dynamic)`
+- `internal_names`: Array of Strings - The internal names of the spell particles, such as `["spellParticleName1", "spellParticleName2"]`. This allows multiple identifiers for the same spell.
+- `menu_name`: String - The user-friendly name of the spell that will appear in menus.
 - `width`: Number - The width of the rectangular spell area.
-- `from`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The starting point of the rectangle.
-- `to`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The endpoint of the rectangle.
-- `color`: [`color`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Color) - The color used for visualization.
+- `default_color`: [`color`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The color used for visualization, specified as an `ImColor`. This type can be set with RGBA values to define the appearance.
+- `danger_lvl`: Enum - The danger level of the spell, categorized by an enum value. This level helps in assessing the threat posed by the spell.
+- `is_dynamic`: Boolean - Indicates whether the rectangular area can change positions or dimensions dynamically during gameplay.
 
 > [!NOTE]
 > This function allows for detailed definition of rectangular spells by specifying both start and end points.
