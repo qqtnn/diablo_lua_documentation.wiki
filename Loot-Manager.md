@@ -138,3 +138,24 @@ The Loot Manager module provides a comprehensive set of functions for managing l
 
 > [!NOTE]
 > Automates the process of interacting with a vendor and selling all items in the player's inventory, streamlining inventory management.
+
+### Sell All Items
+`loot_manager.sell_all_items()`
+- Executes the action of selling all items in the player's inventory. This function requires the vendor window to be open already.
+
+### Salvage All Items
+`loot_manager.salvage_all_items()`
+- Executes the action of salvaging all items in the player's inventory. This function requires the vendor window to be open already.
+
+### Sell Specific Item
+`loot_manager.sell_specific_item(item)`
+- `item`: [`item_data`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Item-Data) - The specific item to sell.
+- Sells a specified item from the player's inventory. This function requires the vendor window to be open already.
+
+### Salvage Specific Item
+`loot_manager.salvage_specific_item(item)`
+- `item`: [`item_data`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Item-Data) - The specific item to salvage.
+- Salvages a specified item from the player's inventory. This function requires the vendor window to be open already.
+
+> [!NOTE]
+> The actions to sell or salvage items interact directly with the game's vendor interface. Ensure that the vendor interface is open before attempting to use these functions to prevent errors or unexpected behavior.
