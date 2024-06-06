@@ -5,12 +5,28 @@
 `evade.register_circular_spell(internal_names, menu_name, radius, default_color, danger_lvl)`
 - `internal_names`: Array of Strings - The internal names of the spell particles, like `["monsterAffix_FireOrbs", "anotherParticleName"]`.
 - `menu_name`: String - The user-friendly name of the spell that will appear in menus.
-- `radius`: Number - The radius of the circular spell area.
-- `default_color`: [`color`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The default color used for visualization. This uses `ImColor`, which can be set with RGBA values.
-- `danger_lvl`: Enum - The danger level of the spell, represented as an enum value.
+- `radius`: Float - The radius of the circular spell area.
+- `default_color`: [`ImColor`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The default color used for visualization. This uses `ImColor`, which can be set with RGBA values.
+- `danger_lvl`: `evade::danger_levels` - The danger level of the spell, represented as an enum value.
 
 > [!NOTE]
-> Adds circular spell information to the evade database. Useful for identifying and responding to area-of-effect spells.
+> This function adds circular spell information to the evade database. It is useful for identifying and responding to area-of-effect spells effectively.
+
+### Rectangular Spell Registration
+### Register Rectangular Spell
+`evade.register_rectangular_spell(identifier, names_v, width, length, color, is_dynamic, danger_lvl, is_projectile, projectile_speed)`
+- `identifier`: String - A unique identifier for the spell.
+- `names_v`: Array of Strings - The internal names of the spell particles, such as `["spellParticleName1", "spellParticleName2"]`. This allows multiple identifiers for the same spell.
+- `width`: Float - The width of the rectangular spell area.
+- `length`: Float - The length of the rectangular spell area.
+- `color`: [`ImColor`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The color used for visualization, specified as an `ImColor`.
+- `is_dynamic`: Boolean - Indicates whether the rectangular area can change positions or dimensions dynamically during gameplay.
+- `danger_lvl`: `evade::danger_levels` - The danger level of the spell, categorized by an enum value.
+- `is_projectile`: Boolean - Indicates whether the spell is a projectile.
+- `projectile_speed`: Float - The speed of the projectile, if applicable.
+
+> [!NOTE]
+> This function allows for the detailed definition of rectangular spells by specifying comprehensive attributes including projectile properties.
 
 > [!TIP]
 > Code Example
@@ -23,38 +39,18 @@ on_update(function ()
         return
     end
 
+    -- circles
     evade.register_circular_spell({"knight_caster_holystrike_proxy"}, "HolyStrike", 1.00, color_yellow(255), danger_level.medium);
     evade.register_circular_spell({"fallen_lunatic_suicide_prep_ring"}, "Lunatic Suicide", 3.00, color_red(255), danger_level.high);
     evade.register_circular_spell({"electricLance_beamActor_B"}, "Electric Lance", 3.50, color_red(255), danger_level.high);
-    evade.register_rectangular_spell({"knightBrute_groundSlam_projectileCore"}, "Brute Slam", 3.50, color_white(255), danger_level.high, true);
+
+    -- rectangles
+    evade.register_rectangular_spell("Brute Slam", {"knightBrute_groundSlam_projectileCore"},
+    1.20, 10.0, color_white(255), true, danger_level.high, false, 2.0);
 
     initialized_evade_db = true
 end)
 ```
-
-## Rectangular Spell Registration
-### Register Rectangular Spell
-`evade.register_rectangular_spell(name, width, to, color)`
-- `name`: String - The name of the spell particle.
-- `width`: Number - The width of the rectangular spell area.
-- `to`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The endpoint of the rectangular area.
-- `color`: [`color`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Color) - The color used for visualization.
-
-> [!NOTE]
-> Registers rectangular spell data, creating a spell zone from the particle position to the specified endpoint.
-
-## Rectangular Spell Registration
-### Register Rectangular Spell
-`evade.register_rectangular_spell(internal_names, menu_name, width, default_color, danger_lvl, is_dynamic)`
-- `internal_names`: Array of Strings - The internal names of the spell particles, such as `["spellParticleName1", "spellParticleName2"]`. This allows multiple identifiers for the same spell.
-- `menu_name`: String - The user-friendly name of the spell that will appear in menus.
-- `width`: Number - The width of the rectangular spell area.
-- `default_color`: [`color`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The color used for visualization, specified as an `ImColor`. This type can be set with RGBA values to define the appearance.
-- `danger_lvl`: Enum - The danger level of the spell, categorized by an enum value. This level helps in assessing the threat posed by the spell.
-- `is_dynamic`: Boolean - Indicates whether the rectangular area can change positions or dimensions dynamically during gameplay.
-
-> [!NOTE]
-> This function allows for detailed definition of rectangular spells by specifying both start and end points.
 
 ## Danger Zone Analysis
 ### Is Position Dangerous
