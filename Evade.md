@@ -9,6 +9,11 @@
 - `default_color`: [`ImColor`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The default color used for visualization. This uses `ImColor`, which can be set with RGBA values.
 - `danger_lvl`: `evade::danger_levels` - The danger level of the spell, represented as an enum value.
 
+> [!TIP]
+> There is a 2nd function for custom explosion time
+
+`evade.register_circular_spell_custom_duration(internal_names, menu_name, radius, default_color, danger_lvl, explosion_time)`
+
 > [!NOTE]
 > This function adds circular spell information to the evade database. It is useful for identifying and responding to area-of-effect spells effectively.
 
@@ -43,6 +48,9 @@ on_update(function ()
     evade.register_circular_spell({"knight_caster_holystrike_proxy"}, "HolyStrike", 1.00, color_yellow(255), danger_level.medium);
     evade.register_circular_spell({"fallen_lunatic_suicide_prep_ring"}, "Lunatic Suicide", 3.00, color_red(255), danger_level.high);
     evade.register_circular_spell({"electricLance_beamActor_B"}, "Electric Lance", 3.50, color_red(255), danger_level.high);
+
+    -- custom explosion time circle
+     evade.register_circular_spell_custom_duration({"sorc_conduit_proj_lightningArc_roundy"}, "Affix Pulse", 4.20, color_red(255), danger_level.high, 4.0);
 
     -- rectangles
     evade.register_rectangular_spell("Brute Slam", {"knightBrute_groundSlam_projectileCore"},
