@@ -90,3 +90,53 @@ Consumables | 1
 
 > [!NOTE]
 > - Returns: Return `number (int)` indicating which inventory is open.
+
+### Get Key State
+`get_key_state(key)`
+- `key`: Byte - The key code to check.
+> [!NOTE]
+> Checks if the specified key is currently pressed down.
+> - Returns: Boolean
+
+### Get Quests
+`get_quests()`
+> [!NOTE]
+> Retrieves a table of all active quests in the game.
+> - Returns: Table of quests
+
+### Get Hovered Item
+`get_hovered_item()`
+> [!NOTE]
+> Fetches the game object that is currently being hovered by the cursor.
+> - Returns: [`gameobject`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object)
+
+### Interact With Object
+`interact_object(object)`
+- `object`: [`gameobject`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) - The object to interact with.
+> [!NOTE]
+> Initiates an interaction with the specified game object.
+> - Returns: Boolean (indicates success or failure)
+
+### Get Screen Width
+`get_screen_width()`
+> [!NOTE]
+> Retrieves the current width of the game screen in pixels.
+> - Returns: Number
+
+### Get Screen Height
+`get_screen_height()`
+> [!NOTE]
+> Retrieves the current height of the game screen in pixels.
+> - Returns: Number
+
+### Get Helltide Coin Cinders
+`get_helltide_coin_cinders()`
+> [!NOTE]
+> Retrieves the current count of Helltide coin cinders.
+> - Returns: Number
+
+### Get Helltide Coin Hearts
+`get_helltide_coin_hearts()`
+> [!NOTE]
+> Retrieves the current count of Helltide coin hearts.
+> - Returns: Number
