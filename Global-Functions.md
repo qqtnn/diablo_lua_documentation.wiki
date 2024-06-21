@@ -11,6 +11,12 @@ Global Functions are a collection of essential tools for interacting with the ga
 > Accesses the game object representing the local player, essential for many player-centric operations.
 > - Returns: [`gameobject`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object)
 
+### Get Player Name
+`get_local_player_name()`
+> [!NOTE]
+> Retrieves Character Name of Local Player.
+> - Returns: String
+
 ### Get Player Position
 `get_player_position()`
 > [!NOTE]
