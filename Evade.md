@@ -57,10 +57,10 @@ on_update(function ()
 
     -- Example: Registering a circular spell that disappears with its particle
     -- Particle names are game-specific identifiers for the spell visuals
-    local circular_spell_particles = {"fire_orb_explosion", "mage_fire_blast"}
-    local circular_spell_name = "Fire Blast"
+    local circular_spell_particles = {"fire_orb_explosion_example", "mage_fire_blast_example"}
+    local circular_spell_name = "Fire Blast Example"
     local circular_spell_radius = 5.0
-    local circular_spell_color = ImColor(255, 0, 0, 255) -- RGBA: Red
+    local circular_spell_color = color(255, 0, 0, 255) -- RGBA: Red
     local circular_spell_danger_level = evade.danger_levels.high
     local circular_spell_delay = 2.0 -- Explosion delay in seconds
     local circular_spell_moving = true -- Indicates the spell moves on the ground
@@ -70,11 +70,11 @@ on_update(function ()
                                   circular_spell_moving)
 
     -- Example: Registering a rectangular spell (e.g., a ground charge or linear attack)
-    local rectangle_spell_identifier = "Charged Strike"
-    local rectangle_spell_particles = {"warrior_charge", "ground_impact"}
+    local rectangle_spell_identifier = "Charged Strike Example"
+    local rectangle_spell_particles = {"warrior_charge_example", "ground_impact_example"}
     local rectangle_spell_width = 2.5
     local rectangle_spell_length = 12.0
-    local rectangle_spell_color = ImColor(0, 0, 255, 255) -- RGBA: Blue
+    local rectangle_spell_color = color(0, 0, 255, 255) -- RGBA: Blue
     local rectangle_spell_dynamic = true
     local rectangle_spell_danger_level = evade.danger_levels.medium
     local rectangle_spell_is_projectile = true
@@ -85,11 +85,11 @@ on_update(function ()
                                      rectangle_spell_danger_level, rectangle_spell_is_projectile, rectangle_spell_speed)
 
     -- Example: Registering a cone spell (e.g., dragon's breath)
-    local cone_spell_identifier = "Dragon's Breath"
-    local cone_spell_particles = {"dragon_fire", "burning_wind"}
+    local cone_spell_identifier = "Dragon's Breath Example"
+    local cone_spell_particles = {"dragon_fire_example", "burning_wind_example"}
     local cone_spell_radius = 7.0
     local cone_spell_angle = 90 -- Degrees
-    local cone_spell_color = ImColor(255, 165, 0, 255) -- RGBA: Orange
+    local cone_spell_color = color(255, 165, 0, 255) -- RGBA: Orange
     local cone_spell_danger_level = evade.danger_levels.critical
     local cone_spell_delay = 3.0 -- Time until explosion/disappearance
 
