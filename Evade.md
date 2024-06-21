@@ -1,61 +1,102 @@
 # **Evade Module Documentation**
 
-## Circular Spell Registration
-### Register Circular Spell
-`evade.register_circular_spell(internal_names, menu_name, radius, default_color, danger_lvl)`
+## Spell Registration
+Evade supports the registration of circular, rectangular, and cone-shaped spells for better gameplay awareness and response.
+
+### Circular Spell Registration
+`evade.register_circular_spell(internal_names, menu_name, radius, default_color, danger_lvl, explosion_delay, is_moving, set_to_player_pos, set_to_player_pos_delay)`
 - `internal_names`: Array of Strings - The internal names of the spell particles, like `["monsterAffix_FireOrbs", "anotherParticleName"]`.
 - `menu_name`: String - The user-friendly name of the spell that will appear in menus.
 - `radius`: Float - The radius of the circular spell area.
-- `default_color`: [`ImColor`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The default color used for visualization. This uses `ImColor`, which can be set with RGBA values.
+- `default_color`: [`ImColor`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The default color used for visualization.
 - `danger_lvl`: `evade::danger_levels` - The danger level of the spell, represented as an enum value.
-
-> [!TIP]
-> There is a 2nd function for custom explosion time
-
-`evade.register_circular_spell_custom_duration(internal_names, menu_name, radius, default_color, danger_lvl, explosion_time)`
-
-> [!NOTE]
-> This function adds circular spell information to the evade database. It is useful for identifying and responding to area-of-effect spells effectively.
+- `explosion_delay`: Float (Optional) - The delay before the spell explodes, default is 100.0 seconds.
+- `is_moving`: Boolean (Optional) - Indicates whether the spell moves, default is false.
+- `set_to_player_pos`: Boolean (Optional) - If set to true, positions the spell relative to the player's position, default is false.
+- `set_to_player_pos_delay`: Float (Optional) - Delay before setting the spell to the player's position, default is 0.50 seconds.
 
 ### Rectangular Spell Registration
-### Register Rectangular Spell
-`evade.register_rectangular_spell(identifier, names_v, width, length, color, is_dynamic, danger_lvl, is_projectile, projectile_speed)`
+`evade.register_rectangular_spell(identifier, names_v, width, length, color, is_dynamic, danger_lvl, is_projectile, projectile_speed, max_time_alive, set_pos_to_player_on_creation, set_to_player_pos_delay)`
 - `identifier`: String - A unique identifier for the spell.
-- `names_v`: Array of Strings - The internal names of the spell particles, such as `["spellParticleName1", "spellParticleName2"]`. This allows multiple identifiers for the same spell.
+- `names_v`: Array of Strings - The internal names of the spell particles.
 - `width`: Float - The width of the rectangular spell area.
 - `length`: Float - The length of the rectangular spell area.
-- `color`: [`ImColor`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The color used for visualization, specified as an `ImColor`.
-- `is_dynamic`: Boolean - Indicates whether the rectangular area can change positions or dimensions dynamically during gameplay.
-- `danger_lvl`: `evade::danger_levels` - The danger level of the spell, categorized by an enum value.
+- `color`: [`ImVec4`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The RGBA color used for visualization.
+- `is_dynamic`: Boolean - Indicates if the rectangular area is dynamic during gameplay.
+- `danger_lvl`: `evade::danger_levels` - The danger level of the spell.
 - `is_projectile`: Boolean - Indicates whether the spell is a projectile.
-- `projectile_speed`: Float - The speed of the projectile, if applicable.
+- `projectile_speed`: Float - The speed of the projectile.
+- `max_time_alive`: Float (Optional) - Maximum time the spell stays active, default is 3.0 seconds.
+- `set_pos_to_player_on_creation`: Boolean (Optional) - Positions the spell relative to the player when created, default is false.
+- `set_to_player_pos_delay`: Float (Optional) - Delay before setting the spell to the player's position, default is 0.50 seconds.
 
-> [!NOTE]
-> This function allows for the detailed definition of rectangular spells by specifying comprehensive attributes including projectile properties.
+### Cone Spell Registration
+`evade.register_cone_spell(identifier, names_v, radius, angle, color, danger_lvl, explosion_delay, is_moving)`
+- `identifier`: String - A unique identifier for the spell.
+- `names_v`: Array of Strings - The internal names of the spell particles.
+- `radius`: Float - The radius of the cone's circular base.
+- `angle`: Float - The angle of the cone in degrees.
+- `color`: [`ImVec4`](https://github.com/ocornut/imgui/blob/master/docs/README.md) - The RGBA color used for visualization.
+- `danger_lvl`: `evade::danger_levels` - The danger level of the spell.
+- `explosion_delay`: Float (Optional) - The delay before the spell explodes, default is 100.0 seconds.
+- `is_moving`: Boolean (Optional) - Indicates whether the spell moves, default is false.
+
 
 > [!TIP]
 > Code Example
 
 ```lua
-local initialized_evade_db = false;
+local initialized_evade_db = false
+
+-- Main update function to register spells
 on_update(function ()
     if initialized_evade_db then
-        -- only insert information 1 time
+        -- Prevent re-initialization to avoid duplicate registrations
         return
     end
 
-    -- circles
-    evade.register_circular_spell({"knight_caster_holystrike_proxy"}, "HolyStrike", 1.00, color_yellow(255), danger_level.medium);
-    evade.register_circular_spell({"fallen_lunatic_suicide_prep_ring"}, "Lunatic Suicide", 3.00, color_red(255), danger_level.high);
-    evade.register_circular_spell({"electricLance_beamActor_B"}, "Electric Lance", 3.50, color_red(255), danger_level.high);
+    -- Example: Registering a circular spell that disappears with its particle
+    -- Particle names are game-specific identifiers for the spell visuals
+    local circular_spell_particles = {"fire_orb_explosion", "mage_fire_blast"}
+    local circular_spell_name = "Fire Blast"
+    local circular_spell_radius = 5.0
+    local circular_spell_color = ImColor(255, 0, 0, 255) -- RGBA: Red
+    local circular_spell_danger_level = evade.danger_levels.high
+    local circular_spell_delay = 2.0 -- Explosion delay in seconds
+    local circular_spell_moving = true -- Indicates the spell moves on the ground
 
-    -- custom explosion time circle
-     evade.register_circular_spell_custom_duration({"sorc_conduit_proj_lightningArc_roundy"}, "Affix Pulse", 4.20, color_red(255), danger_level.high, 4.0);
+    evade.register_circular_spell(circular_spell_particles, circular_spell_name, circular_spell_radius,
+                                  circular_spell_color, circular_spell_danger_level, circular_spell_delay,
+                                  circular_spell_moving)
 
-    -- rectangles
-    evade.register_rectangular_spell("Brute Slam", {"knightBrute_groundSlam_projectileCore"},
-    1.20, 10.0, color_white(255), true, danger_level.high, false, 2.0);
+    -- Example: Registering a rectangular spell (e.g., a ground charge or linear attack)
+    local rectangle_spell_identifier = "Charged Strike"
+    local rectangle_spell_particles = {"warrior_charge", "ground_impact"}
+    local rectangle_spell_width = 2.5
+    local rectangle_spell_length = 12.0
+    local rectangle_spell_color = ImColor(0, 0, 255, 255) -- RGBA: Blue
+    local rectangle_spell_dynamic = true
+    local rectangle_spell_danger_level = evade.danger_levels.medium
+    local rectangle_spell_is_projectile = true
+    local rectangle_spell_speed = 10.0 -- Speed of the projectile
 
+    evade.register_rectangular_spell(rectangle_spell_identifier, rectangle_spell_particles, rectangle_spell_width,
+                                     rectangle_spell_length, rectangle_spell_color, rectangle_spell_dynamic,
+                                     rectangle_spell_danger_level, rectangle_spell_is_projectile, rectangle_spell_speed)
+
+    -- Example: Registering a cone spell (e.g., dragon's breath)
+    local cone_spell_identifier = "Dragon's Breath"
+    local cone_spell_particles = {"dragon_fire", "burning_wind"}
+    local cone_spell_radius = 7.0
+    local cone_spell_angle = 90 -- Degrees
+    local cone_spell_color = ImColor(255, 165, 0, 255) -- RGBA: Orange
+    local cone_spell_danger_level = evade.danger_levels.critical
+    local cone_spell_delay = 3.0 -- Time until explosion/disappearance
+
+    evade.register_cone_spell(cone_spell_identifier, cone_spell_particles, cone_spell_radius, cone_spell_angle,
+                              cone_spell_color, cone_spell_danger_level, cone_spell_delay)
+
+    -- Mark as initialized to prevent re-inserting information
     initialized_evade_db = true
 end)
 ```
