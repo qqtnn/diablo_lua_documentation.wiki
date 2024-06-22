@@ -477,7 +477,7 @@ An enumeration representing different item rarity levels:
 
 ## Item Data Affix Structure
 The `item_data_affix` structure provides detailed information about an item's affix:
-- `affix_name_hash`: Number (Int) - The hash value of the affix's name.
+- `affix_name_hash`: Number (Int) - The hash value of the affix's name also known as the sno id.
 - `balance_offset`: Number (Int) - The balance offset of the affix.
 - `get_roll`: `get_roll()` -> `number (float)` - Returns the roll value of the affix.
 - `get_roll_min`: `get_roll_min()` -> `number (float)` - Returns the minimum roll value.
