@@ -3,15 +3,6 @@
 ## Overview
 The Pathfinder module offers robust tools for character movement and navigation, leveraging both custom pathfinding algorithms and the game engine's native capabilities.
 
-## Movement with Pathfinder
-### Move to Position with Custom Pathfinder
-`pathfinder.move_to_cpathfinder(pos, efficient)`
-- `pos`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The target position for movement.
-- `efficient`: Boolean - If true, optimizes the path for shorter distances.
-
-> [!NOTE]
-> This function is best used for short to medium distance movements, utilizing the orbwalker's integrated pathfinder. For longer distances, consider using the game engine's pathfinder. The `efficient` parameter allows for quicker, less resource-intensive path calculations.
-
 ## Path Creation with Game Engine
 ### Create Path Using Game Engine
 `pathfinder.create_path_game_engine(pos)`
@@ -66,3 +57,60 @@ on_key_release(function(key)
 end);
 
 ```
+
+## Custom Pathfinding Functions
+
+### Calculate Path Points
+Calculates a path from a start position to a goal position using a custom pathfinding algorithm.
+
+`pathfinder.calculate_and_get_path_points(start, goal)`
+- `start`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The starting position of the path.
+- `goal`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The target position of the path.
+
+> [!NOTE]
+> Returns a table of `vec3` waypoints representing the calculated path from start to goal.
+
+
+## Movement with Pathfinder
+### Move to Position with Custom Pathfinder
+`pathfinder.move_to_cpathfinder(pos, efficient)`
+- `pos`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The target position for movement.
+- `efficient`: Boolean - If true, optimizes the path for shorter distances.
+
+> [!NOTE]
+> This function is best used for short to medium distance movements, utilizing the orbwalker's integrated pathfinder. For longer distances, consider using the game engine's pathfinder. The `efficient` parameter allows for quicker, less resource-intensive path calculations.
+
+### Move to Position with Custom Pathfinding
+Initiates movement to a specified position using a custom pathfinding algorithm with various configuration options.
+
+`pathfinder.move_to_cpathfinder_custom_full(pos, algo_type, batch_length, circle_rad, circular_precision, max_algo_steps, anti_stuck_rad, anti_stuck_time)`
+- `pos`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The target position for movement.
+- `algo_type`: Integer - Specifies the algorithm type to use.
+- `batch_length`: Float - Defines the batch processing length for the pathfinding algorithm.
+- `circle_rad`: Float - The radius used for circular path calculations.
+- `circular_precision`: Float - The precision of circular path calculations.
+- `max_algo_steps`: Integer - The maximum steps the algorithm will execute before stopping.
+- `anti_stuck_rad`: Float - Radius to detect if the character is stuck.
+- `anti_stuck_time`: Float - Time to consider the character as stuck.
+
+### Move to Position with Custom Pathfinding (Algorithm 1)
+Initiates movement using a specific set of default parameters tailored for a certain type of navigation, with overloads allowing flexibility.
+
+`pathfinder.move_to_cpathfinder_custom_a1(pos, batch_length, circle_rad, max_algo_steps, [anti_stuck_rad, anti_stuck_time])`
+- `pos`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The target position for movement.
+- `batch_length`: Float - The batch processing length for pathfinding.
+- `circle_rad`: Float - The radius used for circular paths.
+- `max_algo_steps`: Integer - Maximum algorithm steps to execute.
+- `anti_stuck_rad`: Float - (Optional) Radius to check for being stuck.
+- `anti_stuck_time`: Float - (Optional) Time to determine if stuck.
+
+### Move to Position with Custom Pathfinding (Algorithm 2)
+Similar to Algorithm 1 but uses different default parameters and focuses on circular precision in pathfinding.
+
+`pathfinder.move_to_cpathfinder_custom_a2(pos, circular_precision, max_algo_steps, [anti_stuck_rad, anti_stuck_time])`
+- `pos`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The target position for movement.
+- `circular_precision`: Float - Precision for circular path calculations.
+- `max_algo_steps`: Integer - Maximum steps the algorithm executes.
+- `anti_stuck_rad`: Float - (Optional) Radius to check if the character is stuck.
+- `anti_stuck_time`: Float - (Optional) Time to determine if stuck.
+
