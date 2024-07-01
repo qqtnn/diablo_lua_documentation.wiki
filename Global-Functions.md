@@ -117,6 +117,15 @@ Consumables | 1
 > Initiates an interaction with the specified game object.
 > - Returns: Boolean (indicates success or failure)
 
+### Interact with Vendor
+`interact_vendor(object)`
+- `object`: [`game.object`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) - The vendor object to interact with.
+
+> [!NOTE]
+> Initiates an interaction with the specified vendor object.
+> - Returns: `void`
+
+
 ### Get Screen Width
 `get_screen_width()`
 > [!NOTE]
@@ -146,6 +155,35 @@ Consumables | 1
 > [!NOTE]
 > Initiates the action to exit the current dungeon, useful for automating transitions or escaping unfavorable situations.
 > - Returns: `bool` (indicates success or failure)
+
+### Revive at Checkpoint
+`revive_at_checkpoint()`
+
+> [!NOTE]
+> Revives the player at the nearest checkpoint.
+> - Returns: `void`
+
+### Start Game
+`start_game()`
+
+> [!NOTE]
+> Starts the game session.
+> - Returns: `void`
+
+### Leave Game
+`leave_game()`
+
+> [!NOTE]
+> Leaves the current game session.
+> - Returns: `void`
+
+### Use Health Potion
+`use_health_potion()`
+
+> [!NOTE]
+> Uses a health potion to restore the player's health.
+> - Returns: `void`
+
 
 ### Reset All Dungeons
 `reset_all_dungeons()`
