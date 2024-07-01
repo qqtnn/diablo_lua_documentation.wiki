@@ -66,6 +66,15 @@
 
 ## Utility Functions
 
+### Set Map Pin
+`utility.set_map_pin(point)`
+- `point`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The point where the map pin should be set.
+
+> [!NOTE]
+> Sets a pin at a specific point on the map. This can be useful for marking locations for navigation or other purposes.
+> - Returns: `bool` indicating whether the pin was successfully set.
+
+
 ### Is Point Walkable
 Determines if a given point in the game world is walkable.
 
