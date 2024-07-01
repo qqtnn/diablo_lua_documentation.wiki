@@ -14,6 +14,7 @@ Explore various components of Lua scripting:
 - [**Color**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Color): Utilize color in your scripts for enhanced visual representation.
 - [**Console**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Console): Learn about printing and debugging in the console.
 - [**Enums**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Enums): Enumerators to improve your code readability.
+- [**Orbwalker**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Orbwalker): Interact with the orbwalker core module.
 - [**Evade**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Evade): Interact with the evade core module.
 - [**Game Object**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object): Interacting with gameobjects and their properties.
 - [**Global Functions**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Global-Functions): Access global handy functions.
@@ -28,6 +29,7 @@ Explore various components of Lua scripting:
 - [**Vector2**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-2): 2D Geometry.
 - [**Vector3**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3): 3D Geometry.
 - [**World**](https://github.com/qqtnn/diablo_lua_documentation/wiki/World): Interacting with the game's world and environment.
+- [**Auto Play**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Auto-Play): Interact with the auto play core module.
 
 ## Where to Begin
 Start with the [**Global Functions**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Global-Functions) to understand basic Lua functionality in Diablo. Then, explore [**Game Object**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) to interact with in-game elements. [**Target Selector**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Graphics) to refine target acquisition and [**Graphics**](https://github.com/qqtnn/diablo_lua_documentation/wiki/Graphics) for custom UI elements. As you advance, integrate various components for complex scripting.
