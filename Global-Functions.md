@@ -125,7 +125,6 @@ Consumables | 1
 > Initiates an interaction with the specified vendor object.
 > - Returns: `void`
 
-
 ### Get Screen Width
 `get_screen_width()`
 > [!NOTE]
