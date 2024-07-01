@@ -114,3 +114,18 @@ Similar to Algorithm 1 but uses different default parameters and focuses on circ
 - `anti_stuck_rad`: Float - (Optional) Radius to check if the character is stuck.
 - `anti_stuck_time`: Float - (Optional) Time to determine if stuck.
 
+### Clear Stored Path
+`pathfinder.clear_stored_path()`
+
+> [!NOTE]
+> Clears the currently stored path in the pathfinder. This can be useful to reset or clear navigation paths.
+> - Returns: `void`
+
+### Force Move Raw
+`pathfinder.force_move_raw(pos)`
+- `pos`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The position to move to.
+
+> [!NOTE]
+> Forces a movement to the specified position without considering the current pathfinding logic. This can be useful for direct movement commands.
+> - Returns: `bool` indicating whether the movement command was successfully issued.
+
