@@ -76,13 +76,28 @@
 
 
 ### Is Point Walkable
-Determines if a given point in the game world is walkable.
-
 `utility.is_point_walkeable(point)`
 - `point`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The point to check walkability.
 
 > [!NOTE]
-> Returns `bool` indicating whether the point is walkable.
+> Determines if a given point in the game world is walkable.
+> - Returns: `bool` indicating whether the point is walkable.
+
+### Is Point Walkable Exception
+`utility.is_point_walkeable_exception(point)`
+- `point`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The point to check walkability with exceptions.
+
+> [!NOTE]
+> Determines if a given point in the game world is walkable, considering specific exceptions.
+> - Returns: `bool` indicating whether the point is walkable with exceptions.
+
+### Is Point Walkable Heavy
+`utility.is_point_walkeable_heavy(point)`
+- `point`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The point to check walkability with a heavier computation.
+
+> [!NOTE]
+> Determines if a given point in the game world is walkable using a more computationally heavy method.
+> - Returns: `bool` indicating whether the point is walkable.
 
 ### Ray Cast Walkability
 Determines if a path from the origin point to the destination point is walkable within a given width, checking at specified step intervals.
