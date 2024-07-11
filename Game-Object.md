@@ -507,19 +507,51 @@ The `item_data` structure represents detailed information about an item:
 
 
 > [!TIP]
-> Use get_local_player() to get local player from [Global Functions](https://github.com/qqtnn/diablo_lua_documentation/wiki/Global-Functions#get-local-player)
+> Some code examples for items
 
 ```lua
-local local_player = get_local_player(); 
-if not local_player then
-     return; -- prevent accesing nil object
-end;
+    local floor_item_list = actors_manager.get_all_items()
+    for i, value in ipairs(floor_item_list) do
+        if value then -- prevent accesing invalid ptr
+            local object_3d_position = value:get_position()
+            graphics.text_3d(value:get_skin_name(), object_3d_position, 16.0, color_yellow(255))
 
-local character_id = local_player:get_character_class_id();
-local is_druid = character_id == 5;
-if not is_druid then
-     return; -- prevent loading plugin from another class
-end;
+            local object_2d_position = graphics.w2s(object_3d_position)
+            if object_2d_position then
+                local item_data = value:get_item_info()
+                if item_data and item_data:is_valid() then -- prevent accesing invalid ptr
 
--- this could be used at the beginning of a druid plugin so it doesnt get load unless local player is druid class
+                    object_2d_position.y = object_2d_position.y + 16.0
+                    graphics.text_2d(item_data:get_display_name(), object_2d_position, 16.0, color_green(255))
+
+                    object_2d_position.y = object_2d_position.y + 16.0
+                    graphics.text_2d(item_data:get_name(), object_2d_position, 16.0, color_white(255))
+
+                    -- note: if you never pick up the item, this table will be empty, it gets filled by server once you pick up once
+                    for v, affix in ipairs(item_data:get_affixes()) do
+                        if affix then -- prevent accesing invalid ptr
+                            
+                            object_2d_position.y = object_2d_position.y + 16.0
+                            graphics.text_2d(affix:get_name(), object_2d_position, 16.0, color_red(255))
+                        end
+                    end
+                end
+            end
+        end
+    end
+```
+
+![Visual Example](https://imgur.com/Xp8PZSV)
+
+> [!TIP]
+> This example also can be used for inventory items as they are also gameobjects and contains item_data, once they are in your inventory the existance of affix table is guaranteed as long as they have affixes. 
+
+```lua
+    local local_player = get_local_player()
+    if local_player then 
+        local equipped_items_list = local_player:get_equipped_items() -- items you are using at the moment, useful to check durability of them for example
+        local inventory_items = local_player:get_inventory_items() -- all the items on the first tab of your inventory
+        local consumable_items = local_player:get_consumable_items() -- all the items on the second tab of your inventory
+        
+    end
 ```
