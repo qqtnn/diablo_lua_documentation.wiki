@@ -541,7 +541,7 @@ The `item_data` structure represents detailed information about an item:
     end
 ```
 
-![Visual Example](https://imgur.com/Xp8PZSV)
+[![Diablo-IV-lwe-N3ubgc-O.png](https://i.postimg.cc/ZYWLDYwv/Diablo-IV-lwe-N3ubgc-O.png)](https://i.postimg.cc/ZYWLDYwv/Diablo-IV-lwe-N3ubgc-O.png)
 
 > [!TIP]
 > This example also can be used for inventory items as they are also gameobjects and contains item_data, once they are in your inventory the existance of affix table is guaranteed as long as they have affixes. 
