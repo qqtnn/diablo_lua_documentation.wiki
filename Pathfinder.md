@@ -129,3 +129,30 @@ Similar to Algorithm 1 but uses different default parameters and focuses on circ
 > Forces a movement to the specified position without considering the current pathfinding logic. This can be useful for direct movement commands.
 > - Returns: `bool` indicating whether the movement command was successfully issued.
 
+### Sprt Waypoints
+`pathfinder.sort_waypoints(waypoint_list, point)`
+
+### Set Last Waypoint Index
+`pathfinder.set_last_waypoint_index(value)`
+
+```lua
+--- Gets the next waypoint from the waypoint list based on current position and threshold.
+--- @param pos vec3
+--- @param waypoint_list vec3[]
+--- @param threshold number
+--- @return vec3
+function pathfinder.get_next_waypoint(pos, waypoint_list, threshold) end
+-- note: changed on july 20, 2024
+
+--- @param point vec3
+--- @param waypoint_list vec3[]
+--- list of waypoints for example those you get from get_engine_waypoints
+--- and then 2nd parameter for example player_position
+function pathfinder.sort_waypoints(waypoint_list, point) end
+
+--- @param value integer
+-- this is the index used by pathfinder.get_next_waypoint as reference
+-- useful to reset to 1, can be used for other things aswell
+function pathfinder.set_last_waypoint_index(value) end
+```
+
