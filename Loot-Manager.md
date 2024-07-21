@@ -159,3 +159,11 @@ The Loot Manager module provides a comprehensive set of functions for managing l
 
 > [!NOTE]
 > The actions to sell or salvage items interact directly with the game's vendor interface. Ensure that the vendor interface is open before attempting to use these functions to prevent errors or unexpected behavior.
+
+### Interact with Vendor and Repair All
+`loot_manager.interact_with_vendor_and_repair_all(vendor)`
+- `vendor`: [`gameobject`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) - The vendor to interact with.
+
+### Repair All Items
+`loot_manager.repair_all_items()`
+- Executes the action of repair all items. This function requires the vendor window to be open already.
