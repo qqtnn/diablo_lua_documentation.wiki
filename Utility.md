@@ -297,3 +297,52 @@ on_key_release(function(key)
     goal_position = goal_position
 end)
 ```
+
+# **Utility Module Documentation**
+
+## Functions
+
+### Set Map Pin
+`utility.set_map_pin(point)`
+- `point`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) - The point where the map pin should be set.
+
+> [!NOTE]
+> Sets a pin at a specific point on the map. This can be useful for marking locations for navigation or other purposes.
+> - Returns: `bool`
+
+### Toggle Mount
+`utility.toggle_mount()`
+
+> [!NOTE]
+> Toggles the mount status of the player. It checks the player's access and whether the spell for mounting is allowed. If conditions are met, it either mounts or dismounts the player.
+> - Returns: `bool`
+
+### Open Pit Portal
+`utility.open_pit_portal(level_address)`
+- `level_address`: number (uint32_t) - The address of the level where the portal should open.
+
+> [!NOTE]
+> Opens a portal to a specified level.
+> - Returns: `bool`
+
+### Summon Boss
+`utility.summon_boss()`
+
+> [!NOTE]
+> Summons a boss in the game.
+> - Returns: `bool`
+
+### Summon Boss Next Recipe
+`utility.summon_boss_next_recipe()`
+
+> [!NOTE]
+> Moves to the next boss summoning recipe.
+> - Returns: `bool`
+
+### Summon Boss Previous Recipe
+`utility.summon_boss_previous_recipe()`
+
+> [!NOTE]
+> Moves to the previous boss summoning recipe.
+> - Returns: `bool`
+
