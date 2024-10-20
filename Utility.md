@@ -346,3 +346,6 @@ end)
 > Moves to the previous boss summoning recipe.
 > - Returns: `bool`
 
+### Confirm Sigil Notification
+`utility.confirm_sigil_notification()`
+
