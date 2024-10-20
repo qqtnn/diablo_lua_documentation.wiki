@@ -168,10 +168,13 @@ end);
 > [!NOTE]
 > Indicates whether the [game object](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) is an item.
 
-### can_not_interact
-`can_not_interact()` -> `bool`
+### is_interactable
+`is_interactable()` -> `bool`
 > [!NOTE]
-> Determines if the [game object](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) cannot be interacted with.
+> Determines if the [game object](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) can be interacted / used.
+
+### get_interact_spell_id
+`get_interact_spell_id()` -> `int`
 
 ### get_base_health
 `get_base_health()` -> `number (float)`
@@ -367,8 +370,14 @@ The `buff` structure represents a buff applied to a game object. It contains the
 - `instance`: Number (Int) - The instance identifier of the buff.
 - `type`: Number (Int) - The type identifier of the buff.
 - `name_hash`: Number (Int) - The hash value of the buff's name.
+- `start_tick`: Number (Int)
+- `duration`: Number (Int)
+- `flags`: Number (Int)
 - `name`: `get_name()` -> `string` - Returns the name of the buff.
 - `get_end_time`: `get_end_time()` -> `Number (float)` - Retrieves the end time of the buff.
+- `get_remaining_time`: `get_remaining_time()` -> `Number (float)`
+- `get_duration`: `get_duration()` -> `Number (float)`
+- `is_active_buff`: `is_active_buff()` -> `Boolean`
 
 ```lua
 local local_player = get_local_player();
@@ -453,6 +462,15 @@ end
 `get_consumable_items()` -> `table of [item_data]`
 > [!NOTE]
 > Returns a table of `item_data` for consumable items in the [game object](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object)'s inventory.
+
+### get_stash_items
+`get_stash_items()` -> `table of [item_data]`
+
+### get_dungeon_key_items
+`get_dungeon_key_items()` -> `table of [item_data]`
+
+### get_socketable_items
+`get_socketable_items()` -> `table of [item_data]`
 
 ### get_item_info
 `get_item_info(item_id)` -> `item_data`
