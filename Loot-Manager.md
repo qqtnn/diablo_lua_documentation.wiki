@@ -167,3 +167,16 @@ The Loot Manager module provides a comprehensive set of functions for managing l
 ### Repair All Items
 `loot_manager.repair_all_items()`
 - Executes the action of repair all items. This function requires the vendor window to be open already.
+
+### Use Item
+`loot_manager.use_item(item_data)`
+
+### Move Item To Stash
+`loot_manager.move_item_to_stash(item_data)`
+
+### Move Item From Stash
+`loot_manager.move_item_from_stash(item_data)`
+
+### Drop Item
+`loot_manager.drop_item(item_data)`
+
