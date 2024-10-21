@@ -43,13 +43,14 @@
 > - Returns: `bool`
 
 ### Add Channel Spell
-`cast_spell.add_channel_spell(spell_id, start_time, finish_time, cast_target, cast_position, animation_time)`
+`cast_spell.add_channel_spell(spell_id, start_time, finish_time, cast_target, cast_position, animation_time, interval)`
 - `spell_id`: Number (Int) - The identifier of the spell.
 - `start_time`: Number (Float) [Optional] - The start time for the spell. Defaults to current time.
 - `finish_time`: Number (Float) [Optional] - The finish time for the spell. Defaults to `0` (undefined).
 - `cast_target`: [`gameobject`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) [Optional] - The target object to cast the spell on.
 - `cast_position`: [`vec3`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Vector-3) [Optional] - The position to cast the spell at.
-- `animation_time`: Number (Float) [Optional] - The animation time of the spell.
+- `animation_time`: Number (Float) [Optional] - The animation time of the spell (will block other actions like movement inputs).
+- `interval`: Number (Float) [Optional] - The intervals you want the spell to be casted, by default 0 means spam the spell.
 
 > [!NOTE]  
 > Adds a channel spell with specified parameters. Defaults are provided for optional parameters.
