@@ -522,7 +522,7 @@ The `item_data` structure represents detailed information about an item:
 - `get_balance_offset`: `get_balance_offset()` -> `number (int)` - Provides the balance offset of the item.
 - `get_inventory_row`: `get_inventory_row()` -> `number (int)` - Returns the row number in the inventory where the item is located.
 - `get_inventory_column`: `get_inventory_column()` -> `number (int)` - Returns the column number in the inventory where the item is located.
-
+- `get_price`: `get_price()` -> `number (int)`
 
 > [!TIP]
 > Some code examples for items
