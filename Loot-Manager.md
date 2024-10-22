@@ -180,3 +180,18 @@ The Loot Manager module provides a comprehensive set of functions for managing l
 ### Drop Item
 `loot_manager.drop_item(item_data)`
 
+### Buy Item
+`loot_manager.buy_item(item_data)`
+
+### Get Current Vendor
+`loot_manager.get_current_vendor()`
+
+### Is In Vendor Screen
+`loot_manager.is_in_vendor_screen()`
+
+### Get Current Vendor
+`loot_manager.get_vendor_currency_type()` `note: 0 gold, 3 obols`
+
+### Get Vendor Items
+`loot_manager.get_vendor_items()` `table of item data`
+
