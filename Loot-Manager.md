@@ -19,9 +19,11 @@ The Loot Manager module provides a comprehensive set of functions for managing l
 > [!NOTE]
 > Determines if the specified object is interactable, aiding in automating interactions within the game.
 
-### Is Item Lootable
-`loot_manager.is_item_looteable(obj)`
+### Is Lootable Item
+`loot_manager.is_lootable_item(obj, exclude_potions, exclude_gold)`
 - `obj`: [`gameobject`](https://github.com/qqtnn/diablo_lua_documentation/wiki/Game-Object) - The item to check.
+- `exclude_potions`: boolean - When this is true, potions will return false so you can easily ignore them.
+- `exclude_gold`: boolean - When this is true, gold will return false so you can easily ignore it.
 
 > [!NOTE]
 > Checks whether an item is lootable, facilitating inventory management and item collection strategies.
